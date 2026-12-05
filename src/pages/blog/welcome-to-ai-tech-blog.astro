@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const frontmatter = {
+  title: "Chào mừng đến với AI & Tech Blog",
+  description: "Giới thiệu về mục tiêu và định hướng nội dung của blog",
+  pubDate: new Date("2026-12-05"),
+};
+---
+
+<BaseLayout title={frontmatter.title} description***=frontmatter.description>
+  <article class="blog-post">
+    <header class="post-header">
+      <h1>{frontmatter.title}</h1>
+      <time datetime={frontmatter.pubDate.toISOString()}>
+        {frontmatter.pubDate.toLocaleDateString('vi-VN', { 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric' 
+        })}
+      </time>
+    </header>
+
+    <div class="post-content">
+      <p>
+        Chào mừng bạn đến với <strong>AI & Tech Blog</strong> - nơi chia sẻ kiến thức 
+        về ứng dụng AI thực chiến cho doanh nhân và startup.
+      </p>
+
+      <h2>Sứ mệnh của chúng tôi</h2>
+      <p>
+        Trong thời đại AI phát triển bùng nổ, doanh nhân cần hiểu rõ:
+      </p>
+      <ul>
+        <li>AI có thể giúp gì cho business của họ?</li>
+        <li>Chi phí đầu tư và ROI thực tế ra sao?</li>
+        <li>Bắt đầu từ đâu khi nguồn lực có hạn?</li>
+      </ul>
+
+      <h2>Nội dung chính</h2>
+      <p>
+        Blog sẽ tập trung vào các chủ đề:
+      </p>
+      <ol>
+        <li><strong>AI ứng dụng:</strong> Case study thực tế, not lý thuyết suông</li>
+        <li><strong>ROI analysis:</strong> Chi phí, lợi ích, break-even point</li>
+        <li><strong>Tools & frameworks:</strong> Review khách quan, so sánh options</li>
+        <li><strong>Startup tactics:</strong> Scaling với AI, competitive advantage</li>
+      </ol>
+
+      <h2>Đối tượng độc giả</h2>
+      <p>
+        Blog này viết cho:
+      </p>
+      <ul>
+        <li>Doanh nhân đang vận hành business muốn hiểu AI</li>
+        <li>Founder & CEO của startup công nghệ</li>
+        <li>Người ra quyết định, không phải technical team</li>
+      </ul>
+
+      <blockquote>
+        <p>
+          <em>"Mục tiêu của chúng tôi là giúp bạn đưa ra quyết định sáng suốt về AI, 
+          dựa trên dữ liệu và kinh nghiệm thực tế, not hype."</em>
+        </p>
+      </blockquote>
+
+      <h2>Theo dõi cập nhật</h2>
+      <p>
+        Đăng ký newsletter để nhận bài viết mới nhất qua email. 
+        (Feature đang được phát triển)
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-post {
+    max-width: 100%;
+  }
+
+  .post-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .post-header h1 {
+    font-size: 2.25rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .post-header time {
+    color: #666;
+    font-size: 0.875rem;
+  }
+
+  .post-content {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .post-content h2 {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+
+  .post-content p {
+    margin-bottom: 1rem;
+  }
+
+  .post-content ul,
+  .post-content ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .post-content li {
+    margin-bottom: 0.5rem;
+  }
+
+  .post-content blockquote {
+    border-left: 4px solid var(--color-accent);
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: #555;
+  }
+
+  .post-content strong {
+    font-weight: 600;
+  }
+
+  .post-content em {
+    font-style: italic;
+  }
+</style>
