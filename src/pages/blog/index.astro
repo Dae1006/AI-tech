@@ -1,14 +1,13 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const posts = [
-  {
-    title: "Chào mừng đến với AI & Tech Blog",
-    description: "Giới thiệu về mục tiêu và định hướng nội dung của blog",
-    pubDate: new Date("2026-12-05"),
-    slug: "welcome-to-ai-tech-blog"
-  }
-];
+// Get all blog posts using Astro v7 content collections API
+const allPosts = await getCollection('blog');
+
+// Sort by date, newest first
+const sortedPosts = allPosts
+  .sort((a, b) => new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf());
 ---
 
 <BaseLayout title="Blog - AI & Tech">
@@ -18,29 +17,32 @@ const posts = [
   </div>
 
   <div class="posts-grid">
-    {posts.map(post => (
+    {sortedPosts.map(post => (
       <article class="post-card">
-        <h2><a href={`/blog/${post.slug}`}>{post.title}</a></h2>
+        <h2><a href={`/blog/${post.id}`}>{post.data.title}</a></h2>
         <p class="post-meta">
-          <time datetime={post.pubDate.toISOString()}>
-            {post.pubDate.toLocaleDateString('vi-VN', { 
+          <time datetime={post.data.pubDate.toISOString()}>
+            {post.data.pubDate.toLocaleDateString('vi-VN', { 
               year: 'numeric', 
               month: 'long', 
               day: 'numeric' 
             })}
           </time>
         </p>
-        <p class="post-excerpt">{post.description}</p>
-        <a href={`/blog/${post.slug}`} class="read-more">Đọc tiếp →</a>
+        {post.data.description && (
+          <p class="post-excerpt">{post.data.description}</p>
+        )}
       </article>
     ))}
   </div>
 </BaseLayout>
 
-<style>
+<style is:global>
   .blog-header {
-    margin-bottom: 3rem;
     text-align: center;
+    padding: 2rem 0;
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 2rem;
   }
 
   .blog-header h1 {
@@ -49,24 +51,24 @@ const posts = [
   }
 
   .subtitle {
-    color: #666;
     font-size: 1.125rem;
+    color: #666;
   }
 
   .posts-grid {
     display: grid;
-    gap: 2rem;
+    gap: 1.5rem;
   }
 
   .post-card {
-    padding: 1.5rem;
     border: 1px solid #e5e5e5;
     border-radius: 8px;
-    transition: box-shadow 0.2s;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
   }
 
   .post-card:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: var(--color-accent);
   }
 
   .post-card h2 {
@@ -75,8 +77,9 @@ const posts = [
   }
 
   .post-card h2 a {
-    color: var(--color-text);
     text-decoration: none;
+    color: var(--color-text);
+    transition: color 0.2s;
   }
 
   .post-card h2 a:hover {
@@ -84,23 +87,12 @@ const posts = [
   }
 
   .post-meta {
-    color: #666;
     font-size: 0.875rem;
-    margin-bottom: 1rem;
+    color: #666;
+    margin-bottom: 0.75rem;
   }
 
   .post-excerpt {
     color: #444;
-    margin-bottom: 1rem;
-  }
-
-  .read-more {
-    color: var(--color-accent);
-    text-decoration: none;
-    font-weight: 500;
-  }
-
-  .read-more:hover {
-    text-decoration: underline;
   }
 </style>
