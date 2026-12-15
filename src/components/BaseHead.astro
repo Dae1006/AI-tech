@@ -50,3 +50,17 @@ const { title, description, image = FallbackImage } = Astro.props;
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
+
+<!-- Structured Data (JSON-LD) -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": title,
+  "description": description,
+  "datePublished": new Date().toISOString(),
+  "author": {
+    "@type": "Organization",
+    "name": "AI & Tech Blog"
+  }
+})} />
+

@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  currentSlug: string;
+  category?: string;
+  tags?: string[];
+}
+
+const { currentSlug, category, tags = [] } = Astro.props;
+
+// Get all posts
+const allPosts = await getCollection('blog');
+
+// Filter related posts (same category or shared tags)
+const relatedPosts = allPosts
+  .filter(post => post.id !== currentSlug)
+  .filter(post => {
+    // Match by category
+    if (category && post.data.category === category) return true;
+    // Match by tags
+    if (tags.length > 0 && post.data.tags) {
+      const postTags = Array.isArray(post.data.tags) ? post.data.tags : [];
+      return tags.some(tag => postTags.includes(tag));
+    }
+    return false;
+  })
+  .slice(0, 3); // Show max 3 related posts
+---
+
+{relatedPosts.length > 0 && (
+  <aside class="related-posts">
+    <h3>Bài viết liên quan</h3>
+    <ul>
+      {relatedPosts.map(post => (
+        <li>
+          <a href={`/blog/${post.id}`}>{post.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .related-posts {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid #e5e5e5;
+  }
+  
+  .related-posts h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+  }
+  
+  .related-posts ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .related-posts li {
+    margin-bottom: 0.75rem;
+  }
+  
+  .related-posts a {
+    color: #3b82f6;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  
+  .related-posts a:hover {
+    color: #2563eb;
+    text-decoration: underline;
+  }
+</style>
